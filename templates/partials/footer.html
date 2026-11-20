@@ -5,19 +5,24 @@
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 30px;
+            gap: 20px;
             margin-bottom: 10px;
+            width: 100%;
+            box-sizing: border-box;
         }
         .office-box {
-            min-width: 280px;
+            min-width: 0;
             max-width: 400px;
-            flex: 1 1 300px;
+            flex: 1 1 280px;
             border-radius: 18px;
             box-shadow: 0 6px 24px 0 rgba(80,80,120,0.10), 0 1.5px 6px 0 rgba(80,80,120,0.08);
-            padding: 24px 28px 18px 28px;
+            padding: 20px 22px 18px 22px;
             margin-bottom: 0;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background: #fff;
+            box-sizing: border-box;
+            word-break: break-word;
+            overflow-wrap: break-word;
         }
         .vadodara-office {
             background: #eaf2ff;
@@ -29,22 +34,29 @@
         }
         .office-header {
             font-weight: bold;
-            font-size: 1.15rem;
+            font-size: 1.05rem;
             color: #222;
             margin-bottom: 8px;
             letter-spacing: 0.01em;
+            line-height: 1.4;
         }
         .vadodara-office .office-header { color: #1565c0; }
         .amdavad-office .office-header { color: #b26a00; }
         .office-details {
-            font-size: 1rem;
+            font-size: 0.92rem;
             color: #222;
             margin-top: 4px;
             line-height: 1.6;
         }
         @media (max-width: 900px) {
-            .offices-container { flex-direction: column; align-items: center; }
-            .office-box { max-width: 95vw; }
+            .offices-container { flex-direction: column; align-items: center; gap: 14px; }
+            .office-box { min-width: 0; width: 100%; max-width: 100%; }
+        }
+        @media (max-width: 480px) {
+            .footer-section { padding: 20px 8px 10px 8px !important; }
+            .office-box { padding: 16px 14px; border-radius: 14px; }
+            .office-header { font-size: 0.95rem; }
+            .office-details { font-size: 0.85rem; }
         }
     </style>
     <div class="container">
