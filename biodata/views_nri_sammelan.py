@@ -7,6 +7,9 @@ from django.shortcuts import redirect, render
 from .models_nri_sammelan import NriSammelanBiodata
 
 
+NRI_REGISTRATION_OPEN = False
+
+
 def validate_mobile(mobile):
     return bool(mobile) and len(mobile) == 10 and mobile.isdigit()
 
@@ -40,6 +43,17 @@ def nri_sammelan_form_view(request):
         ('saurashtra_region', 'Saurashtra Region'),
         ('kachchh_region', 'Kachchh Region'),
     ]
+
+    if not NRI_REGISTRATION_OPEN:
+        return render(
+            request,
+            'biodata/nri_sammelan_form.html',
+            {
+                'nri_registration_open': False,
+                'residence_choices': residence_choices,
+            },
+            status=410 if request.method == 'POST' else 200,
+        )
 
     if request.method == 'POST':
         data = request.POST.copy()
@@ -86,6 +100,7 @@ def nri_sammelan_form_view(request):
             context = {
                 'form': build_form_data(data),
                 'errors': errors,
+                'nri_registration_open': True,
                 'residence_choices': residence_choices,
                 'selected_rescat': data.get('resCat', ''),
                 'prefill_data': build_prefill_data(data),
@@ -118,6 +133,7 @@ def nri_sammelan_form_view(request):
             context = {
                 'form': build_form_data(data),
                 'errors': model_errors,
+                'nri_registration_open': True,
                 'residence_choices': residence_choices,
                 'selected_rescat': data.get('resCat', ''),
                 'prefill_data': build_prefill_data(data),
@@ -129,6 +145,7 @@ def nri_sammelan_form_view(request):
             context = {
                 'form': build_form_data(data),
                 'errors': {'general': f'Error saving registration: {str(exc)}'},
+                'nri_registration_open': True,
                 'residence_choices': residence_choices,
                 'selected_rescat': data.get('resCat', ''),
                 'prefill_data': build_prefill_data(data),
@@ -138,6 +155,7 @@ def nri_sammelan_form_view(request):
             return render(request, 'biodata/nri_sammelan_form.html', context)
 
     context = {
+        'nri_registration_open': True,
         'residence_choices': residence_choices,
         'selected_rescat': '',
         'prefill_data': {},

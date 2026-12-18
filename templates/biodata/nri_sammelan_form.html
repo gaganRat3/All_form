@@ -228,6 +228,22 @@
         max-width: 100%;
         box-sizing: border-box;
       }
+      .registration-closed {
+        margin: 0;
+        padding: 28px 24px;
+        text-align: center;
+        color: #4c1d95;
+        background: #ede9fe;
+        border: 1px solid #d8bff5;
+        border-radius: 24px;
+      }
+      .registration-closed h2 {
+        margin-bottom: 8px;
+        font-size: 1.25rem;
+      }
+      .registration-closed p {
+        color: #5f566f;
+      }
 
       .form-errors {
         background: #fff2ee;
@@ -851,6 +867,12 @@
 
     <div class="form-wrapper">
       <div class="form-card">
+        {% if not nri_registration_open %}
+        <div class="registration-closed">
+          <h2>Registration Closed</h2>
+          <p>This registration form is currently disabled.</p>
+        </div>
+        {% else %}
         <form action="{% url 'nri_sammelan_form' %}" method="post" enctype="multipart/form-data">
           {% csrf_token %}
           {{ prefill_data|json_script:"nri-prefill-data" }}
@@ -1493,6 +1515,7 @@
             </button>
           </div>
         </form>
+        {% endif %}
       </div>
     </div>
 
