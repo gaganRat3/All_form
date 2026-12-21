@@ -159,7 +159,7 @@ class BookletLibraryForm(forms.ModelForm):
             'gender': forms.RadioSelect(choices=[('male', 'Male'), ('female', 'Female')]),
         }
 from django import forms
-from .models import CandidateBiodata, MegaBookletCorrectionRequest, SammelanPaymentForm, AdvanceBookletBooking, CourierBooklet35thBooking, BookletEbooklet39thBooking
+from .models import CandidateBiodata, MegaBookletCorrectionRequest, SammelanPaymentForm, AdvanceBookletBooking, CourierBooklet35thBooking, BookletEbooklet40thBooking
 from .models import DivorceSammelanForm, PhysicalForm
 
 class CandidateBiodataForm(forms.ModelForm):
@@ -365,7 +365,7 @@ class CourierBooklet35thForm(forms.ModelForm):
 
 # Booklet & E-Booklet Form (39th Event - Dedicated Backend Form)
 class BookletEbooklet39thForm(forms.ModelForm):
-    BOOKLET_700_FIELDS = ['girls_booklet_with', 'boys_booklet_with']
+    BOOKLET_700_FIELDS = ['booklet_40_girls', 'booklet_40_boys', 'girls_booklet_with', 'boys_booklet_with']
     BOOKLET_500_FIELDS = [
         'booklet_38_girls', 'booklet_38_boys',
         'booklet_37_girls', 'booklet_37_boys',
@@ -373,6 +373,7 @@ class BookletEbooklet39thForm(forms.ModelForm):
         'booklet_35_girls', 'booklet_35_boys',
     ]
     EBOOKLET_300_FIELDS = [
+        'ebooklet_40_girls', 'ebooklet_40_boys',
         'girls_ebooklet', 'boys_ebooklet',
         'ebooklet_38_girls', 'ebooklet_38_boys',
         'ebooklet_37_girls', 'ebooklet_37_boys',
@@ -381,12 +382,14 @@ class BookletEbooklet39thForm(forms.ModelForm):
     ]
 
     class Meta:
-        model = BookletEbooklet39thBooking
+        model = BookletEbooklet40thBooking
         fields = [
             'name',
             'city',
             'whatsapp_number',
             'email',
+            'booklet_40_girls',
+            'booklet_40_boys',
             'girls_booklet_with',
             'boys_booklet_with',
             'booklet_38_girls',
@@ -397,6 +400,8 @@ class BookletEbooklet39thForm(forms.ModelForm):
             'booklet_36_boys',
             'booklet_35_girls',
             'booklet_35_boys',
+            'ebooklet_40_girls',
+            'ebooklet_40_boys',
             'girls_ebooklet',
             'boys_ebooklet',
             'ebooklet_38_girls',
@@ -435,6 +440,8 @@ class BookletEbooklet39thForm(forms.ModelForm):
         }
         labels = {
             'courier_address': 'Delivery Address (Phone number, area pincode)',
+            'ebooklet_40_girls': 'Girls E-Booklet = ₹300',
+            'ebooklet_40_boys': 'Boys E-Booklet = ₹300',
             'girls_booklet_with': 'Girls Booklet (456 Biodata) = ₹700',
             'boys_booklet_with': 'Boys Booklet (950 Biodata) = ₹700',
             'booklet_38_girls': 'Girls Booklet (130 Biodata) = ₹500',

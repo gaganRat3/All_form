@@ -851,7 +851,7 @@ class BookletLibrarySubmissionAdmin(admin.ModelAdmin):
     list_display = ('name', 'city', 'whatsapp', 'email', 'gender', 'dob', 'submitted_at')
     search_fields = ('name', 'city', 'whatsapp', 'email')
     list_filter = ('city', 'gender', 'submitted_at')
-from .models import CourierBooklet35thBooking, BookletEbooklet39thBooking
+from .models import CourierBooklet35thBooking, BookletEbooklet40thBooking
 from .models_picnic import PicnicRegistration
 from django.utils.html import format_html
 from .models_booklet_camp_adv import BookletCampAdvBooking
@@ -937,8 +937,8 @@ class CourierBooklet35thBookingAdmin(admin.ModelAdmin):
 
 
 # Register 39th Booklet & E-Booklet Booking in Admin (Dedicated Backend)
-@admin.register(BookletEbooklet39thBooking)
-class BookletEbooklet39thBookingAdmin(admin.ModelAdmin):
+@admin.register(BookletEbooklet40thBooking)
+class BookletEbooklet40thBookingAdmin(admin.ModelAdmin):
     list_display = (
         'name',
         'city',
@@ -953,6 +953,8 @@ class BookletEbooklet39thBookingAdmin(admin.ModelAdmin):
     list_filter = [
         'created_at',
         'city',
+        'booklet_40_girls',
+        'booklet_40_boys',
         'girls_booklet_with',
         'boys_booklet_with',
         'booklet_38_girls',
@@ -963,6 +965,8 @@ class BookletEbooklet39thBookingAdmin(admin.ModelAdmin):
         'booklet_36_boys',
         'booklet_35_girls',
         'booklet_35_boys',
+        'ebooklet_40_girls',
+        'ebooklet_40_boys',
         'girls_ebooklet',
         'boys_ebooklet',
         'ebooklet_38_girls',
@@ -979,6 +983,8 @@ class BookletEbooklet39thBookingAdmin(admin.ModelAdmin):
     actions = ['export_selected_to_excel']
 
     BOOKLET_MAP = [
+        ('booklet_40_girls', '40th Girls (₹700)'),
+        ('booklet_40_boys', '40th Boys (₹700)'),
         ('girls_booklet_with', '39th Girls (456 Biodata - ₹700)'),
         ('boys_booklet_with', '39th Boys (950 Biodata - ₹700)'),
         ('booklet_38_girls', '38th Doctor Girls (130 Biodata - ₹500)'),
@@ -992,6 +998,8 @@ class BookletEbooklet39thBookingAdmin(admin.ModelAdmin):
     ]
 
     EBOOKLET_MAP = [
+        ('ebooklet_40_girls', '40th Girls (₹300)'),
+        ('ebooklet_40_boys', '40th Boys (₹300)'),
         ('girls_ebooklet', '39th Girls (456 Biodata - ₹300)'),
         ('boys_ebooklet', '39th Boys (950 Biodata - ₹300)'),
         ('ebooklet_38_girls', '38th Doctor Girls (130 Biodata - ₹300)'),
@@ -1031,7 +1039,7 @@ class BookletEbooklet39thBookingAdmin(admin.ModelAdmin):
 
         wb = openpyxl.Workbook()
         ws = wb.active
-        ws.title = "39th Booklet Ebooklet"
+        ws.title = "40th Booklet Ebooklet"
 
         headers = [
             'Name', 'City', 'WhatsApp Number', 'Email',
@@ -1084,7 +1092,7 @@ class BookletEbooklet39thBookingAdmin(admin.ModelAdmin):
             output.read(),
             content_type='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
         )
-        response['Content-Disposition'] = 'attachment; filename="39th_Booklet_Ebooklet_Bookings.xlsx"'
+        response['Content-Disposition'] = 'attachment; filename="40th_Booklet_Ebooklet_Bookings.xlsx"'
         return response
 
 

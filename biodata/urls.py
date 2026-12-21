@@ -43,6 +43,8 @@ urlpatterns = [
     path('booklet-ebooklet/success/', views.courier_booklet_39th_success, name='39th_booklet_ebooklet_success'),
     path('39th-booklet-ebooklet/', views.courier_booklet_39th_view),
     path('39th-booklet-ebooklet/success/', views.courier_booklet_39th_success),
+    path('40th-booklet-ebooklet/', views.courier_booklet_39th_view, name='40th_booklet_ebooklet'),
+    path('40th-booklet-ebooklet/success/', views.courier_booklet_39th_success, name='40th_booklet_ebooklet_success'),
     path('39th-courier-booklet/', views.courier_booklet_39th_view, name='39th_courier_booklet'),
     path('39th-curier-booklet-success/', views.courier_booklet_39th_success, name='39th_curier_booklet_success'),
     path('39th-courier-booklet-success/', views.courier_booklet_39th_success, name='39th_courier_booklet_success'),

@@ -1280,7 +1280,7 @@ def courier_booklet_39th_view(request):
     """Handle the 39th Booklet & E-Booklet booking page (Dedicated Backend)."""
     from .forms import BookletEbooklet39thForm
     from django.contrib import messages
-    from .models import BookletEbooklet39thBooking
+    from .models import BookletEbooklet40thBooking
     from django.db import transaction
     
     if request.method == 'POST':
@@ -1296,7 +1296,7 @@ def courier_booklet_39th_view(request):
                     print(f"Saved object ID: {booking.id}")
                 
                 # Verify save after transaction commits
-                verify = BookletEbooklet39thBooking.objects.filter(id=booking.id).first()
+                verify = BookletEbooklet40thBooking.objects.filter(id=booking.id).first()
                 print(f"Verification query result after transaction: {verify}")
                 
                 if verify:

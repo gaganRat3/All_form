@@ -1,4 +1,7 @@
 Django>=4.0
+django-grappelli
+pandas
+razorpay
 weasyprint>=57.0
 requests>=2.25.1
 openpyxl>=3.0.0

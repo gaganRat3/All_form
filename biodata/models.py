@@ -523,13 +523,16 @@ class CourierBooklet35thBooking(models.Model):
         return f"{self.name} - {courier_info}"
 
 # Model for 39th Booklet & E-Booklet Booking (New Backend)
-class BookletEbooklet39thBooking(models.Model):
+class BookletEbooklet40thBooking(models.Model):
     name = models.CharField(max_length=255, verbose_name="Full Name")
     city = models.CharField(max_length=255, verbose_name="City")
     whatsapp_number = models.CharField(max_length=20, verbose_name="WhatsApp Number")
     email = models.EmailField(verbose_name="Email ID")
 
-    # (1) 39th Bhudev Sammelan (unmarried Biodata - Sep 2026)
+    # (1) 40th Bhudev Sammelan (unmarried Biodata - Dec 2026)
+    booklet_40_girls = models.BooleanField(default=False, verbose_name="40th Girls Booklet (₹700)")
+    booklet_40_boys = models.BooleanField(default=False, verbose_name="40th Boys Booklet (₹700)")
+    # (2) 39th Bhudev Sammelan (unmarried Biodata - Sep 2026)
     girls_booklet_with = models.BooleanField(default=False, verbose_name="39th Girls Booklet (₹700)")
     boys_booklet_with = models.BooleanField(default=False, verbose_name="39th Boys Booklet (₹700)")
     # (2) 38th Bhudev Sammelan (Doctor Medical Biodata - Aug 2026)
@@ -546,6 +549,8 @@ class BookletEbooklet39thBooking(models.Model):
     booklet_35_boys = models.BooleanField(default=False, verbose_name="35th Divorce-Widow Boys Booklet (₹500)")
 
     # E-Booklet Selection (Flip-Book) - ₹300 each
+    ebooklet_40_girls = models.BooleanField(default=False, verbose_name="40th Girls E-Booklet (₹300)")
+    ebooklet_40_boys = models.BooleanField(default=False, verbose_name="40th Boys E-Booklet (₹300)")
     girls_ebooklet = models.BooleanField(default=False, verbose_name="39th Girls E-Booklet (₹300)")
     boys_ebooklet = models.BooleanField(default=False, verbose_name="39th Boys E-Booklet (₹300)")
     ebooklet_38_girls = models.BooleanField(default=False, verbose_name="38th Doctor Girls E-Booklet (₹300)")
@@ -563,8 +568,8 @@ class BookletEbooklet39thBooking(models.Model):
     created_at = models.DateTimeField(auto_now_add=True, verbose_name="Created At")
 
     class Meta:
-        verbose_name = "39th Booklet & E-Booklet Booking"
-        verbose_name_plural = "39th Booklet & E-Booklet Bookings"
+        verbose_name = "40th Booklet & E-Booklet Booking"
+        verbose_name_plural = "40th Booklet & E-Booklet Bookings"
         ordering = ['-created_at']
 
     def __str__(self):

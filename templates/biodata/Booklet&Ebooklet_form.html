@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>39th Booklet & Ebooklet_form</title>
+    <title>40th Sammelan Booklet / Ebooklet Purchase Form</title>
 </head>
 
 
@@ -834,7 +834,7 @@
 </style>
 
 <div class="form-container">
-    <h2>39th Booklet & Ebooklet_form</h2>
+    <h2>Bhudev Jivansathi Parichay Sammelan Booklet / Ebooklet Purchase Form</h2>
     
     <!-- Django Messages -->
     {% if messages %}
@@ -930,9 +930,9 @@
                 line-height: 1.35;
             }
             .sammelan-price-tag {
-                background: #eef5fc;
-                color: var(--neu-primary);
-                border: 1px solid #c8dff5;
+                background: #fef9c3;
+                color: #854d0e;
+                border: 1px solid #fde047;
                 padding: 3px 9px;
                 border-radius: 6px;
                 font-weight: 800;
@@ -962,6 +962,23 @@
             .sammelan-check-btn:hover {
                 border-color: var(--neu-primary);
                 background: #f8fafc;
+            }
+            /* Girls = light pink, Boys = light blue */
+            .sammelan-btn-grid .sammelan-check-btn:first-child {
+                background: #fce7f3;
+                border-color: #f9a8d4;
+            }
+            .sammelan-btn-grid .sammelan-check-btn:first-child:hover {
+                background: #fbcfe8;
+                border-color: #f472b6;
+            }
+            .sammelan-btn-grid .sammelan-check-btn:last-child {
+                background: #e0f2fe;
+                border-color: #7dd3fc;
+            }
+            .sammelan-btn-grid .sammelan-check-btn:last-child:hover {
+                background: #bae6fd;
+                border-color: #38bdf8;
             }
             .sammelan-check-btn input[type="checkbox"] {
                 width: 1.25em;
@@ -1043,10 +1060,32 @@
         <div class="section-header">Booklet Selection (Courier charges ₹100 extra)</div>
         <div class="form-group">
             <div class="neumorphic-card" style="padding: 16px;">
-                <!-- (1) 39th -->
+                <!-- (1) 40th -->
                 <div class="sammelan-booking-card">
                     <div class="sammelan-card-header">
-                        <span class="sammelan-card-title">(1) 39th Bhudev Sammelan (unmarried Biodata - Sep 2026)</span>
+                        <span class="sammelan-card-title">(1) 40th Bhudev Sammelan (Biodata - Dec 2026)</span>
+                        <span class="sammelan-price-tag">₹700 each</span>
+                    </div>
+                    <div class="sammelan-btn-grid">
+                        <label class="sammelan-check-btn" for="{{ form.booklet_40_girls.id_for_label }}">
+                            {{ form.booklet_40_girls }}
+                            <div class="btn-text-wrap">
+                                <span class="btn-label">Girls Booklet</span>
+                            </div>
+                        </label>
+                        <label class="sammelan-check-btn" for="{{ form.booklet_40_boys.id_for_label }}">
+                            {{ form.booklet_40_boys }}
+                            <div class="btn-text-wrap">
+                                <span class="btn-label">Boys Booklet</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- (2) 39th -->
+                <div class="sammelan-booking-card">
+                    <div class="sammelan-card-header">
+                        <span class="sammelan-card-title">(2) 39th Bhudev Sammelan (unmarried Biodata - Sep 2026)</span>
                         <span class="sammelan-price-tag">₹700 each</span>
                     </div>
                     <div class="sammelan-btn-grid">
@@ -1067,10 +1106,10 @@
                     </div>
                 </div>
 
-                <!-- (2) 38th -->
+                <!-- (3) 38th -->
                 <div class="sammelan-booking-card">
                     <div class="sammelan-card-header">
-                        <span class="sammelan-card-title">(2) 38th Bhudev Sammelan (Doctor Medical Biodata - Aug 2026)</span>
+                        <span class="sammelan-card-title">(3) 38th Bhudev Sammelan (Doctor Medical Biodata - Aug 2026)</span>
                         <span class="sammelan-price-tag">₹500 each</span>
                     </div>
                     <div class="sammelan-btn-grid">
@@ -1091,10 +1130,10 @@
                     </div>
                 </div>
 
-                <!-- (3) 37th -->
+                <!-- (4) 37th -->
                 <div class="sammelan-booking-card">
                     <div class="sammelan-card-header">
-                        <span class="sammelan-card-title">(3) 37th Bhudev Sammelan (Mumbai & Rest of India Biodata - June 2026)</span>
+                        <span class="sammelan-card-title">(4) 37th Bhudev Sammelan (Mumbai & Rest of India Biodata - June 2026)</span>
                         <span class="sammelan-price-tag">₹500 each</span>
                     </div>
                     <div class="sammelan-btn-grid">
@@ -1115,10 +1154,10 @@
                     </div>
                 </div>
 
-                <!-- (4) 36th -->
+                <!-- (5) 36th -->
                 <div class="sammelan-booking-card">
                     <div class="sammelan-card-header">
-                        <span class="sammelan-card-title">(4) 36th Bhudev Sammelan (Saurashtra-Kutch Biodata - May 2026)</span>
+                        <span class="sammelan-card-title">(5) 36th Bhudev Sammelan (Saurashtra-Kutch Biodata - May 2026)</span>
                         <span class="sammelan-price-tag">₹500 each</span>
                     </div>
                     <div class="sammelan-btn-grid">
@@ -1139,10 +1178,10 @@
                     </div>
                 </div>
 
-                <!-- (5) 35th -->
+                <!-- (6) 35th -->
                 <div class="sammelan-booking-card">
                     <div class="sammelan-card-header">
-                        <span class="sammelan-card-title">(5) 35th Bhudev Sammelan (Divorce - Widow Biodata - March 2026)</span>
+                        <span class="sammelan-card-title">(6) 35th Bhudev Sammelan (Divorce - Widow Biodata - March 2026)</span>
                         <span class="sammelan-price-tag">₹500 each</span>
                     </div>
                     <div class="sammelan-btn-grid">
@@ -1168,10 +1207,32 @@
         <div class="section-header">E-Booklet Selection (Flip-Book)</div>
         <div class="form-group">
             <div class="neumorphic-card" style="padding: 16px;">
-                <!-- (1) 39th E-Booklet -->
+                <!-- (1) 40th E-Booklet -->
                 <div class="sammelan-booking-card">
                     <div class="sammelan-card-header">
-                        <span class="sammelan-card-title">(1) 39th Bhudev Sammelan (unmarried Biodata - Sep 2026)</span>
+                        <span class="sammelan-card-title">(1) 40th Bhudev Sammelan (Biodata - Dec 2026)</span>
+                        <span class="sammelan-price-tag">₹300 each</span>
+                    </div>
+                    <div class="sammelan-btn-grid">
+                        <label class="sammelan-check-btn" for="{{ form.ebooklet_40_girls.id_for_label }}">
+                            {{ form.ebooklet_40_girls }}
+                            <div class="btn-text-wrap">
+                                <span class="btn-label">Girls E-Booklet</span>
+                            </div>
+                        </label>
+                        <label class="sammelan-check-btn" for="{{ form.ebooklet_40_boys.id_for_label }}">
+                            {{ form.ebooklet_40_boys }}
+                            <div class="btn-text-wrap">
+                                <span class="btn-label">Boys E-Booklet</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- (2) 39th E-Booklet -->
+                <div class="sammelan-booking-card">
+                    <div class="sammelan-card-header">
+                        <span class="sammelan-card-title">(2) 39th Bhudev Sammelan (unmarried Biodata - Sep 2026)</span>
                         <span class="sammelan-price-tag">₹300 each</span>
                     </div>
                     <div class="sammelan-btn-grid">
@@ -1192,10 +1253,10 @@
                     </div>
                 </div>
 
-                <!-- (2) 38th E-Booklet -->
+                <!-- (3) 38th E-Booklet -->
                 <div class="sammelan-booking-card">
                     <div class="sammelan-card-header">
-                        <span class="sammelan-card-title">(2) 38th Bhudev Sammelan (Doctor Medical Biodata - Aug 2026)</span>
+                        <span class="sammelan-card-title">(3) 38th Bhudev Sammelan (Doctor Medical Biodata - Aug 2026)</span>
                         <span class="sammelan-price-tag">₹300 each</span>
                     </div>
                     <div class="sammelan-btn-grid">
@@ -1216,10 +1277,10 @@
                     </div>
                 </div>
 
-                <!-- (3) 37th E-Booklet -->
+                <!-- (4) 37th E-Booklet -->
                 <div class="sammelan-booking-card">
                     <div class="sammelan-card-header">
-                        <span class="sammelan-card-title">(3) 37th Bhudev Sammelan (Mumbai & Rest of India Biodata - June 2026)</span>
+                        <span class="sammelan-card-title">(4) 37th Bhudev Sammelan (Mumbai & Rest of India Biodata - June 2026)</span>
                         <span class="sammelan-price-tag">₹300 each</span>
                     </div>
                     <div class="sammelan-btn-grid">
@@ -1240,10 +1301,10 @@
                     </div>
                 </div>
 
-                <!-- (4) 36th E-Booklet -->
+                <!-- (5) 36th E-Booklet -->
                 <div class="sammelan-booking-card">
                     <div class="sammelan-card-header">
-                        <span class="sammelan-card-title">(4) 36th Bhudev Sammelan (Saurashtra-Kutch Biodata - May 2026)</span>
+                        <span class="sammelan-card-title">(5) 36th Bhudev Sammelan (Saurashtra-Kutch Biodata - May 2026)</span>
                         <span class="sammelan-price-tag">₹300 each</span>
                     </div>
                     <div class="sammelan-btn-grid">
@@ -1264,10 +1325,10 @@
                     </div>
                 </div>
 
-                <!-- (5) 35th E-Booklet -->
+                <!-- (6) 35th E-Booklet -->
                 <div class="sammelan-booking-card">
                     <div class="sammelan-card-header">
-                        <span class="sammelan-card-title">(5) 35th Bhudev Sammelan (Divorce - Widow Biodata - March 2026)</span>
+                        <span class="sammelan-card-title">(6) 35th Bhudev Sammelan (Divorce - Widow Biodata - March 2026)</span>
                         <span class="sammelan-price-tag">₹300 each</span>
                     </div>
                     <div class="sammelan-btn-grid">
@@ -1398,6 +1459,8 @@
     const courierCharge = 100;
 
     const booklet700Ids = [
+        'id_booklet_40_girls',
+        'id_booklet_40_boys',
         'id_girls_booklet_with',
         'id_boys_booklet_with'
     ];
@@ -1414,6 +1477,8 @@
     ];
 
     const ebooklet300Ids = [
+        'id_ebooklet_40_girls',
+        'id_ebooklet_40_boys',
         'id_girls_ebooklet',
         'id_boys_ebooklet',
         'id_ebooklet_38_girls',
