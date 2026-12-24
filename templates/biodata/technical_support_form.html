@@ -430,17 +430,21 @@
         }
 
         .sub-logos {
-            display: flex;
-            justify-content: center;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            width: 100%;
+            gap: 12px;
             align-items: center;
-            gap: 42px;
             margin-bottom: 60px;
-            /* increased space before the photo container */
-            flex-wrap: nowrap; /* Ensure logos stay in one line */
         }
 
         .sub-logos img {
+            display: block;
+            width: 100%;
+            max-width: 100%;
             height: 40px;
+            min-width: 0;
+            object-fit: contain;
         }
 
         /* Banner Container Responsive Styles */
@@ -465,28 +469,22 @@
                 padding: 1rem !important;
             }
             .sub-logos {
-                flex-direction: row !important; /* Keep logos in one line on tablets */
-                gap: 1rem !important;
-                flex-wrap: nowrap !important;
+                gap: 0.75rem;
             }
             .sub-logos img {
                 height: 30px !important;
-                max-width: 150px;
             }
         }
 
         @media (max-width: 480px) {
             .banner-container {
                 padding: 0.75rem !important;
-                margin: 5px 1rem !important;
             }
             .sub-logos {
-                gap: 1.75rem !important;
-                flex-wrap: nowrap !important; /* Keep logos in one line on mobile */
+                gap: 0.5rem;
             }
             .sub-logos img {
                 height: 25px !important;
-                max-width: 120px;
             }
         }
 
