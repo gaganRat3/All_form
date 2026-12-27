@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Confirmed | 12 NRI Zoom Meetings 2027</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f0f2f5;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .card {
+            background: #ffffff;
+            max-width: 520px;
+            width: 100%;
+            border-radius: 14px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            padding: 36px 28px;
+            text-align: center;
+        }
+        .icon {
+            font-size: 3rem;
+            margin-bottom: 12px;
+        }
+        h1 {
+            font-size: 1.4rem;
+            color: #0d47a1;
+            margin-bottom: 12px;
+        }
+        p {
+            color: #374151;
+            font-size: 0.96rem;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+        .details {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 10px;
+            padding: 14px 16px;
+            text-align: left;
+            font-size: 0.9rem;
+            color: #1e3a8a;
+            margin-bottom: 20px;
+        }
+        .btn {
+            display: inline-block;
+            padding: 11px 22px;
+            background: linear-gradient(135deg, #1a73e8, #0d47a1);
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="icon">✅</div>
+        <h1>Thank You for Registering!</h1>
+        <p>Your participation form for <strong>12 Months - 12 NRI Zoom Meetings in 2027</strong> has been submitted successfully.</p>
+        {% if name %}
+        <div class="details">
+            <div><strong>Name:</strong> {{ name }}</div>
+            {% if city %}<div><strong>Current City:</strong> {{ city }}</div>{% endif %}
+            {% if role %}<div><strong>Participate As:</strong> {{ role }}</div>{% endif %}
+        </div>
+        {% endif %}
+        <a href="{% url 'nri_zoom_2027_form' %}" class="btn">Submit Another Response</a>
+    </div>
+</body>
+</html>

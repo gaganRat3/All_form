@@ -165,6 +165,10 @@ urlpatterns = [
     path('samuh-janoi-form/', samuh_janoi_form_view),
     path('Samuh_Janoi/', samuh_janoi_form_view),
     path('Samuh_Janoi.html', samuh_janoi_form_view),
+
+    # 12 Months - 12 NRI Zoom Meetings in 2027
+    path('nri-zoom-2027/', __import__('biodata.views_nri_zoom_2027').views_nri_zoom_2027.nri_zoom_2027_form_view, name='nri_zoom_2027_form'),
+    path('nri-zoom-2027/success/', __import__('biodata.views_nri_zoom_2027').views_nri_zoom_2027.nri_zoom_2027_success_view, name='nri_zoom_2027_success'),
 ]
 
 if settings.DEBUG:

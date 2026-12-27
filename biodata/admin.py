@@ -409,6 +409,7 @@ from .admin_mangalfera_sammelan import *
 from .admin_diwali_gift import *
 from .admin_diwali_giftcard import *
 from .admin_samuh_janoi import *
+from .admin_nri_zoom_2027 import *
 
 @admin.register(FortyPlusSammelan)
 class FortyPlusSammelanAdmin(admin.ModelAdmin):
